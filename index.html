@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#11110f">
+  <meta name="description" content="An audiovisual mirror for getting wonderfully lost.">
+  <title>OTHERSELF - an audiovisual mirror</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <main class="app">
+    <header class="topbar">
+      <a class="wordmark" href="./" aria-label="Otherself home">OTHERSELF<span>®</span></a>
+      <div class="topbar-note">AN AUDIOVISUAL MIRROR<br><span>MADE FOR GETTING LOST</span></div>
+      <button class="info-toggle" id="info-toggle" type="button" aria-expanded="false" aria-controls="info-panel">ABOUT <span>↗</span></button>
+    </header>
+
+    <section class="intro" aria-labelledby="page-title">
+      <div>
+        <p class="eyebrow"><span class="live-dot"></span> A LIVE EXPERIMENT IN PERCEPTION</p>
+        <h1 id="page-title">Lose yourself.<br><span>Find something else.</span></h1>
+      </div>
+      <p class="intro-copy">A little portal between you and the infinite.<br>Move, make noise, see what happens.</p>
+    </section>
+
+    <section class="stage-shell" aria-label="Interactive artwork">
+      <div class="stage" id="stage">
+        <canvas id="art" aria-label="An animated psychedelic kaleidoscope that reacts to your camera and microphone"></canvas>
+        <video id="camera-feed" autoplay muted playsinline hidden></video>
+        <div class="stage-top" aria-hidden="true"><span>OTHERSELF / LIVE</span><span id="scene-label">01 / COSMIC BLOOM</span></div>
+        <div class="stage-bottom" aria-hidden="true"><span>MOVE YOUR CURSOR<br>TO DISTURB THE UNIVERSE</span><span class="stage-mark">✳</span></div>
+        <div class="stage-error" id="stage-error" hidden></div>
+        <div class="recording-badge" id="recording-badge" hidden><span></span> RECORDING</div>
+      </div>
+      <div class="stage-caption"><span>YOUR BODY IS THE BRUSH. SOUND IS THE COLOUR.</span><span>BEST EXPERIENCED FULL SCREEN ↗</span></div>
+    </section>
+
+    <section class="control-deck" aria-label="Artwork controls">
+      <div class="deck-heading"><div><p class="eyebrow">THE CONTROL ROOM</p><h2>Make it yours<span>.</span></h2></div><p>Plug yourself in.<br>Or just enjoy the ride.</p></div>
+      <div class="controls">
+        <div class="control-group">
+          <span class="control-label">YOUR INPUTS</span>
+          <div class="button-row">
+            <button type="button" class="control-button" id="camera-button" aria-pressed="false"><span class="button-symbol">◉</span><span>Camera</span><span class="button-state">OFF</span></button>
+            <button type="button" class="control-button" id="mic-button" aria-pressed="false"><span class="button-symbol">◌</span><span>Microphone</span><span class="button-state">OFF</span></button>
+            <button type="button" class="control-button" id="sound-button" aria-pressed="false"><span class="button-symbol">♫</span><span>Soundscape</span><span class="button-state">OFF</span></button>
+          </div>
+        </div>
+        <div class="control-group">
+          <span class="control-label">SHAPE THE TRIP</span>
+          <div class="button-row">
+            <button type="button" class="control-button" id="scene-button"><span class="button-symbol">✳</span><span>Change world</span><span class="button-state">↗</span></button>
+            <button type="button" class="control-button" id="pause-button" aria-pressed="false"><span class="button-symbol">Ⅱ</span><span>Pause motion</span><span class="button-state">SPACE</span></button>
+            <button type="button" class="control-button" id="fullscreen-button"><span class="button-symbol">⛶</span><span>Full screen</span><span class="button-state">↗</span></button>
+          </div>
+        </div>
+        <div class="control-group intensity-group">
+          <div class="range-header"><label class="control-label" for="intensity">INTENSITY</label><output id="intensity-value" for="intensity">70%</output></div>
+          <input id="intensity" type="range" min="0" max="100" value="70">
+          <div class="range-ends"><span>SOFT</span><span>WILD</span></div>
+          <button type="button" class="record-button" id="record-button"><span class="record-dot"></span><span>RECORD A CLIP</span><span>↗</span></button>
+        </div>
+      </div>
+      <p class="status" id="status" role="status" aria-live="polite">Start anywhere. Your camera and microphone stay off until you choose otherwise.</p>
+    </section>
+
+    <footer><span>OTHERSELF <span class="footer-star">✳</span> A LITTLE INTERNET ODDITY</span><span>BE HERE NOW.</span></footer>
+  </main>
+  <dialog id="info-panel" aria-labelledby="info-title">
+    <form method="dialog"><button class="close-button" aria-label="Close about panel">×</button></form>
+    <p class="eyebrow">A NOTE FROM THE OTHER SIDE</p>
+    <h2 id="info-title">A mirror, but<br>not as you know it.</h2>
+    <p>Otherself turns your movement and the sounds around you into a shifting, kaleidoscopic world. No two moments are quite the same.</p>
+    <p>Camera and microphone access are optional. Everything happens in your browser; your inputs are not uploaded. Recordings contain the artwork and, if enabled, the generated soundscape, but not your microphone audio.</p>
+    <p class="safety-note">This artwork contains intense motion and changing patterns. Pause at any time using the controls or the space bar.</p>
+  </dialog>
+  <script type="module" src="./main.js"></script>
+</body>
+</html>
